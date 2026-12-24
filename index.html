@@ -70,9 +70,7 @@
     border: 2px solid #353944;
     box-shadow: inset 0 1px 0 rgba(255,255,255,0.1), 0 4px 12px rgba(0,0,0,0.7);
   }
-  .mg-player-row {
-    display: flex; align-items: center; gap: 8px;
-  }
+  .mg-player-row { display: flex; align-items: center; gap: 8px; }
   .mg-player-label {
     font-size: 11px; font-weight: 900; letter-spacing: 1.5px; color: #f87171;
     white-space: nowrap;
@@ -84,9 +82,7 @@
     box-shadow: inset 0 2px 6px rgba(0,0,0,0.85);
   }
   .mg-player-input:focus { border-color: #ef4444; box-shadow: 0 0 8px rgba(239,68,68,0.45); }
-  .mg-player-chips {
-    display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px;
-  }
+  .mg-player-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
   .mg-chip {
     padding: 4px 9px; border-radius: 4px; font-size: 11px; font-weight: 800; cursor: pointer;
     background: linear-gradient(180deg, #272b34, #14161b); color: #9ca3af;
@@ -194,6 +190,10 @@
     background: linear-gradient(180deg, #b91c1c, #5c0a0a);
     color: #fff; border-color: #f87171; box-shadow: 0 0 12px rgba(239,68,68,0.6);
   }
+  .mg-mini.blue-sel {
+    background: linear-gradient(180deg, #0284c7, #0c4a6e);
+    color: #fff; border-color: #7dd3fc; box-shadow: 0 0 14px rgba(56,189,248,0.75);
+  }
   .mg-mini.peka-sel {
     background: linear-gradient(180deg, #c026d3, #581c87);
     color: #fff; border-color: #f5d0fe; box-shadow: 0 0 14px rgba(217,70,239,0.75);
@@ -283,6 +283,11 @@
     background: repeating-conic-gradient(from 0deg, rgba(220,38,38,0.5) 0deg 8deg, rgba(245,158,11,0.35) 8deg 14deg, transparent 14deg 24deg);
     animation: psSpin 9s linear infinite;
   }
+  .ps-rays.sr-blue {
+    opacity: 0.78;
+    background: repeating-conic-gradient(from 0deg, rgba(14,165,233,0.58) 0deg 9deg, rgba(56,189,248,0.35) 9deg 15deg, transparent 15deg 24deg);
+    animation: psSpin 6.5s linear infinite;
+  }
   .ps-rays.ssr {
     opacity: 0.95;
     background: repeating-conic-gradient(
@@ -322,6 +327,11 @@
     background: linear-gradient(90deg, #b91c1c, #fde047, #ff003c, #fde047);
     background-size: 250% 250%; animation: lampFlow 0.3s linear infinite;
     box-shadow: 0 0 44px #ff003c;
+  }
+  .ps-lamp.blue-rush {
+    background: linear-gradient(90deg, #0284c7, #e0f2fe, #38bdf8, #1d4ed8);
+    background-size: 250% 250%; animation: lampFlow 0.25s linear infinite;
+    box-shadow: 0 0 44px #38bdf8;
   }
   .ps-lamp.warn { background: #ff002b; box-shadow: 0 0 50px #ff002b; animation: lampPulse 0.09s infinite alternate; }
   .ps-lamp.ssr {
@@ -366,6 +376,10 @@
   .slot-machine.full-rot-glow {
     border-color: #fde047;
     box-shadow: inset 0 0 36px rgba(255,0,60,0.45), 0 0 55px rgba(250,204,21,0.55);
+  }
+  .slot-machine.blue-rush-glow {
+    border-color: #38bdf8;
+    box-shadow: inset 0 0 36px rgba(14,165,233,0.45), 0 0 55px rgba(56,189,248,0.6);
   }
 
   .slot-top-plate {
@@ -452,9 +466,13 @@
   .ps-reel.spinning .ps-reel-strip {
     animation: reelSpin 0.14s linear infinite; filter: blur(1.4px);
   }
-  /* 全回転専用：3リール同期の重厚スロー回転 */
+  /* SR復活専用：超高速回転 */
+  .ps-reel.hyper-spin .ps-reel-strip {
+    animation: reelSpin 0.06s linear infinite; filter: blur(2.6px);
+  }
+  /* SSR全回転専用：3リール同期の重厚スロー回転 */
   .ps-reel.slow-spin .ps-reel-strip {
-    animation: reelSpin 0.85s linear infinite; filter: none;
+    animation: reelSpin 1.05s linear infinite; filter: none;
   }
   @keyframes reelSpin { 0% { transform: translateY(0); } 100% { transform: translateY(-264px); } }
 
@@ -466,6 +484,12 @@
     font-size: 46px; font-style: italic;
     color: #b91c1c; -webkit-text-stroke: 1.5px #111;
     text-shadow: 0 2px 0 #450a0a, 0 0 12px rgba(255, 23, 68, 0.9);
+  }
+  /* 青色7図柄（SR復活専用） */
+  .ps-sym.s7-blue {
+    font-size: 48px; font-style: italic;
+    color: #0284c7; -webkit-text-stroke: 1.5px #082f49;
+    text-shadow: 0 2px 0 #0c4a6e, 0 0 14px rgba(56, 189, 248, 0.95), 0 0 26px rgba(14, 165, 233, 0.85);
   }
   .ps-sym.sstar {
     font-size: 36px;
@@ -483,11 +507,19 @@
     height: 126px; display: flex; flex-direction: column; justify-content: center; align-items: center;
     animation: reelBounce 0.2s ease-out;
   }
+  .ps-reel-stopped.slow-lock {
+    animation: reelSlowLock 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  }
   .ps-reel-stopped .sub-sym { height: 28px; font-size: 17px; opacity: 0.45; display: flex; align-items: center; }
   .ps-reel-stopped .main-sym { height: 70px; display: flex; align-items: center; justify-content: center; }
   @keyframes reelBounce {
     0% { transform: translateY(-20px); }
     65% { transform: translateY(7px); }
+    100% { transform: translateY(0); }
+  }
+  @keyframes reelSlowLock {
+    0% { transform: translateY(-56px); }
+    82% { transform: translateY(4px); }
     100% { transform: translateY(0); }
   }
 
@@ -578,10 +610,19 @@
     100% { transform: scale(1); opacity: 1; }
   }
 
+  /* 白・真紅・青フラッシュ膜 */
   #fxFlash { position: absolute; inset: 0; z-index: 55; background: #fff; opacity: 0; pointer-events: none; }
   #fxFlash.bang { animation: flashBang 0.38s ease-out forwards; }
   #fxFlash.redbang { background: #ff002b; animation: flashBang 0.45s ease-out forwards; }
+  #fxFlash.bluebang { background: #38bdf8; animation: flashBang 0.42s ease-out forwards; }
   @keyframes flashBang { 0% { opacity: 0.95; } 100% { opacity: 0; } }
+
+  /* 全回転用ホワイトアウト膜 */
+  #fxWhiteout {
+    position: absolute; inset: 0; z-index: 58; background: #ffffff;
+    opacity: 0; pointer-events: none; transition: opacity 0.45s ease-in-out;
+  }
+  #fxWhiteout.on { opacity: 1; }
 
   .ps-shutter {
     position: absolute; left: 0; right: 0; height: 50%; z-index: 45; pointer-events: none;
@@ -641,6 +682,10 @@
     border-color: #f0abfc;
     box-shadow: 0 0 36px rgba(217, 70, 239, 0.95);
   }
+  .ps-push-ring.gold-ring::before {
+    border-color: #fde047;
+    box-shadow: 0 0 40px rgba(250, 204, 21, 0.95);
+  }
   .ps-push-btn {
     position: relative; width: 214px; height: 214px; border-radius: 50%; cursor: pointer;
     border: 8px solid #525866;
@@ -698,16 +743,6 @@
     100% { opacity: 1; letter-spacing: 8px; transform: scale(1); }
   }
 
-  /* 復活逆転用ノイズバナー */
-  .ps-revival-banner {
-    padding: 12px 22px; border: 3px solid #fde047;
-    background: linear-gradient(90deg, #450a0a, #991b1b, #450a0a);
-    box-shadow: 0 0 38px rgba(239, 68, 68, 0.9);
-    font-size: 28px; font-weight: 900; letter-spacing: 4px; color: #fde047;
-    text-shadow: 0 3px 0 #000, 0 0 18px #ff1744;
-    animation: stepSlam 0.25s ease-out;
-  }
-
   /* 最終結果プレート */
   .ps-res-plate {
     position: relative; width: 100%; max-width: 390px; padding: 24px 18px;
@@ -728,6 +763,11 @@
     background-color: #2b070c;
     background-image: var(--grunge-svg), linear-gradient(180deg, rgba(185,28,28,0.92), rgba(24,5,8,0.97));
     border: 4px solid #fbbf24; box-shadow: 0 0 58px rgba(239,68,68,0.9);
+  }
+  .ps-res-plate.sr-blue {
+    background-color: #051b2c;
+    background-image: var(--grunge-svg), linear-gradient(180deg, rgba(2,132,199,0.94), rgba(6,24,42,0.98));
+    border: 4px solid #7dd3fc; box-shadow: 0 0 64px rgba(56,189,248,0.95);
   }
   .ps-res-plate.ssr {
     background: linear-gradient(135deg, rgba(255,0,55,0.9), rgba(245,158,11,0.88), rgba(0,212,255,0.86), rgba(168,0,255,0.92), rgba(20,0,10,0.92));
@@ -859,7 +899,7 @@
   <!-- 設定＆秘密の強制演出 -->
   <div class="mg-card">
     <details>
-      <summary>⚙ 筐体設定・強制フラグ・10音源チェック</summary>
+      <summary>⚙ 筐体設定・強制フラグ・12音源チェック</summary>
       <div class="mg-row" style="margin-top:10px;"><span>R 以上</span><input type="range" id="r_cm" min="5" max="13" step="0.5" value="8.0" oninput="saveCfg()"><span id="r_val" class="mg-val">8.0cm</span></div>
       <div class="mg-row"><span>SR 以上</span><input type="range" id="sr_cm" min="6" max="15" step="0.5" value="10.0" oninput="saveCfg()"><span id="sr_val" class="mg-val">10.0cm</span></div>
       <div class="mg-row"><span>SSR 以上</span><input type="range" id="ssr_cm" min="8" max="18" step="0.5" value="12.0" oninput="saveCfg()"><span id="ssr_val" class="mg-val">12.0cm</span></div>
@@ -872,12 +912,12 @@
         <button class="mg-mini" data-force="N" onclick="setForce('N')">N</button>
         <button class="mg-mini" data-force="R" onclick="setForce('R')">R</button>
         <button class="mg-mini" data-force="SR" onclick="setForce('SR')">SR通常</button>
-        <button class="mg-mini" data-force="SR_REVIVAL" onclick="setForce('SR_REVIVAL')">SR復活</button>
+        <button class="mg-mini" data-force="SR_REVIVAL" onclick="setForce('SR_REVIVAL')">SR青7復活</button>
         <button class="mg-mini" data-force="SSR" onclick="setForce('SSR')">SSR通常</button>
         <button class="mg-mini" data-force="SSR_PEKA" onclick="setForce('SSR_PEKA')">ペカSSR</button>
         <button class="mg-mini" data-force="SSR_FREEZE" onclick="setForce('SSR_FREEZE')" style="grid-column: span 2;">全回転SSR (10%)</button>
       </div>
-      <button class="mg-mini" style="width:100%;margin-top:8px;" onclick="checkAllSounds()">🔊 10音源の読み込みチェック＆音テスト</button>
+      <button class="mg-mini" style="width:100%;margin-top:8px;" onclick="checkAllSounds()">🔊 12音源の読み込みチェック＆音テスト</button>
       <div id="audioStatus" class="mg-audio-status">音源フォルダ: <b>sounds/</b>（またはルート直下）を自動参照</div>
     </details>
   </div>
@@ -894,11 +934,12 @@
     <div id="shutterTop" class="ps-shutter top"></div>
     <div id="shutterBottom" class="ps-shutter bottom"></div>
     <div id="fxFlash"></div>
+    <div id="fxWhiteout"></div>
     <div id="fxStage"></div>
   </div>
 
 <script>
-// ===== 設定＆状態（localStorage保存・後方互換あり） =====
+// ===== 設定＆状態（localStorage保存） =====
 const STORAGE_KEY = 'mategai_gacha_v2';
 let state = {
   r_cm: 8.0, sr_cm: 10.0, ssr_cm: 12.0,
@@ -959,10 +1000,7 @@ function selectPlayerChip(name) {
 
 function renderPlayerChips() {
   const el = document.getElementById('playerChips');
-  if (!state.players.length) {
-    el.innerHTML = '';
-    return;
-  }
+  if (!state.players.length) { el.innerHTML = ''; return; }
   const cur = (state.player_name || '').trim();
   el.innerHTML = state.players.map(p => {
     const safe = escapeHtml(p);
@@ -975,7 +1013,7 @@ function escapeHtml(s) {
   return String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
 }
 
-// ===== 共有＆URL合体インポート（UTF-8 Base64URL） =====
+// ===== 共有＆URL合体インポート =====
 function toBase64Url(str) {
   const bytes = new TextEncoder().encode(str);
   let bin = '';
@@ -1031,7 +1069,6 @@ function shareCounterText() {
 
 function shareMergeUrl() {
   if (!state.history.length) { showShareMsg('共有する記録がまだありません'); return; }
-  // URL長を抑えるため最新40件をコンパクト配列化
   const payload = state.history.slice(0, 40).map(h => [
     h.id || makeRecordId(),
     h.time || '',
@@ -1069,7 +1106,6 @@ function checkImportFromUrl() {
         registerPlayerName(rec.player);
         if (rec.cm > state.max_cm) state.max_cm = rec.cm;
       });
-      // 新しい順（time降順）に並べて件数同期
       state.history.sort((a, b) => (b.time || '').localeCompare(a.time || ''));
       state.history = state.history.slice(0, 100);
       state.count = state.history.length;
@@ -1078,23 +1114,24 @@ function checkImportFromUrl() {
       renderHistory();
       showShareMsg(`✅ ${incoming.length}件 の釣果をデータカウンターに合体しました！`);
     }
-    // リロード時の再インポート防止のためクエリを消去
     history.replaceState(null, '', location.pathname);
   } catch (_) {}
 }
 
-// ===== 音源管理（全10音源 Web Audio API 事前デコード＋フォールバック） =====
+// ===== 音源管理（全12音源 Web Audio API 事前デコード＋フォールバック） =====
 const SOUND_FILES = {
-  spin:     'floraphonic.mp3',
-  charge1:  'charge_3_1.wav',
-  charge2:  'charge_3_2.wav',
-  charge3:  'charge_3_3.wav',
-  charge4:  'charge_3_4.wav',
-  srPower:  'power_up2.mp3',
-  warning:  'tithuh-warning-545568.mp3',
-  sakibare: 'sakibare_01.wav',
-  kyuin:    'kyuin.mp3',
-  juggler:  'ziyagura-gako.mp3'
+  spin:         'floraphonic.mp3',
+  charge1:      'charge_3_1.wav',
+  charge2:      'charge_3_2.wav',
+  charge3:      'charge_3_3.wav',
+  charge4:      'charge_3_4.wav',
+  srPower:      'power_up2.mp3',
+  warning:      'tithuh-warning-545568.mp3',
+  sakibare:     'sakibare_01.wav',
+  kyuin:        'kyuin.mp3',
+  juggler:      'ziyagura-gako.mp3',
+  onihimeBgm:   'Onihime_Girl.mp3',
+  zenkaitenVo:  'zenkaiten.mp3'
 };
 
 let audioCtx = null;
@@ -1172,9 +1209,9 @@ async function playSoundFile(key, { volume = 1.0, loop = false, maxDuration = nu
   src.start(0);
   if (maxDuration) {
     const endAt = ctx.currentTime + maxDuration;
-    gain.gain.setValueAtTime(volume, Math.max(ctx.currentTime, endAt - 0.12));
+    gain.gain.setValueAtTime(volume, Math.max(ctx.currentTime, endAt - 0.35));
     gain.gain.linearRampToValueAtTime(0.001, endAt);
-    src.stop(endAt + 0.02);
+    src.stop(endAt + 0.03);
   }
   activeNodes[key] = { src, gain };
   src.onended = () => { if (activeNodes[key]?.src === src) delete activeNodes[key]; };
@@ -1232,6 +1269,8 @@ function playFallbackSynth(key) {
   } else if (key === 'juggler') {
     playTone(210, 0.08, 'sawtooth', 0.45, 0, 65);
     playTone(95, 0.14, 'square', 0.4, 0.02, 40);
+  } else if (key === 'zenkaitenVo') {
+    playTone(220, 1.2, 'triangle', 0.25, 0, 440);
   }
 }
 
@@ -1429,28 +1468,33 @@ function updateManual(val) {
 function stepManual(delta) { updateManual(parseFloat(document.getElementById('manualRange').value) + delta); }
 
 // ===== ダーク・スタイリッシュSVGパーツ =====
-function darkCoreSVG(sizeClass = '') {
+function darkCoreSVG(sizeClass = '', blue = false) {
+  const c1 = blue ? '#38bdf8' : '#ff1744';
+  const c2 = blue ? '#0369a1' : '#991b1b';
+  const c3 = blue ? '#082f49' : '#2a0408';
+  const stroke = blue ? '#7dd3fc' : '#ef4444';
+  const gid = blue ? 'coreGlowBlue' : 'coreGlowRed';
   return `
     <svg class="${sizeClass}" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
       <defs>
-        <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+        <radialGradient id="${gid}" cx="50%" cy="50%" r="50%">
           <stop offset="0%" stop-color="#ffffff"/>
-          <stop offset="16%" stop-color="#ff1744"/>
-          <stop offset="52%" stop-color="#991b1b"/>
-          <stop offset="85%" stop-color="#2a0408"/>
+          <stop offset="16%" stop-color="${c1}"/>
+          <stop offset="52%" stop-color="${c2}"/>
+          <stop offset="85%" stop-color="${c3}"/>
           <stop offset="100%" stop-color="#050507" stop-opacity="0"/>
         </radialGradient>
-        <filter id="crimsonBlur">
+        <filter id="coreBlur">
           <feGaussianBlur stdDeviation="3.5" result="b"/>
           <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
         </filter>
       </defs>
-      <circle cx="110" cy="110" r="88" fill="none" stroke="#3f1419" stroke-width="5"/>
-      <circle cx="110" cy="110" r="80" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="18 8 4 8" filter="url(#crimsonBlur)"/>
-      <polygon points="110,10 124,96 210,110 124,124 110,210 96,124 10,110 96,96" fill="#09090d" stroke="#ef4444" stroke-width="2.5" filter="url(#crimsonBlur)"/>
-      <circle cx="110" cy="110" r="46" fill="url(#coreGlow)" filter="url(#crimsonBlur)"/>
+      <circle cx="110" cy="110" r="88" fill="none" stroke="${c3}" stroke-width="5"/>
+      <circle cx="110" cy="110" r="80" fill="none" stroke="${c1}" stroke-width="2" stroke-dasharray="18 8 4 8" filter="url(#coreBlur)"/>
+      <polygon points="110,10 124,96 210,110 124,124 110,210 96,124 10,110 96,96" fill="#09090d" stroke="${stroke}" stroke-width="2.5" filter="url(#coreBlur)"/>
+      <circle cx="110" cy="110" r="46" fill="url(#${gid})" filter="url(#coreBlur)"/>
       <circle cx="110" cy="110" r="32" fill="none" stroke="#fde047" stroke-width="1.5" stroke-dasharray="6 4" opacity="0.8"/>
-      <text x="110" y="128" text-anchor="middle" font-family="system-ui, sans-serif" font-style="italic" font-weight="900" font-size="56" fill="#ffffff" stroke="#7f1d1d" stroke-width="2">7</text>
+      <text x="110" y="128" text-anchor="middle" font-family="system-ui, sans-serif" font-style="italic" font-weight="900" font-size="56" fill="#ffffff" stroke="${c2}" stroke-width="2">7</text>
     </svg>
   `;
 }
@@ -1471,14 +1515,14 @@ function crackSVG(level = 1) {
   `;
 }
 
-// ===== Canvas パーティクル・斬撃・紅蓮オーラエンジン =====
+// ===== Canvas パーティクル・斬撃・エネルギーオーラエンジン =====
 const fxCanvas = document.getElementById('fxCanvas');
 const fxCtx = fxCanvas.getContext('2d');
 let particles = [];
 let rings = [];
 let slashes = [];
 let fxRaf = null;
-let continuousMode = null;
+let continuousMode = null; // 'sr' | 'sr-blue' | 'ssr' | 'aura' | null
 let fxTickTime = 0;
 
 function resizeFxCanvas() {
@@ -1514,10 +1558,10 @@ function spawnSlash(color = '#ff1744') {
   slashes.push({ x1, y1, x2, y2, color, life: 1 });
 }
 
-function drawEnergyStreams(t, rainbow = false) {
+function drawEnergyStreams(t, mode = 'red') {
   const w = fxCanvas.width, h = fxCanvas.height;
   const cx = w / 2, cy = h / 2;
-  const count = rainbow ? 8 : 5;
+  const count = mode === 'rainbow' ? 8 : 5;
   for (let i = 0; i < count; i++) {
     const baseAngle = (Math.PI * 2 / count) * i + Math.sin(t * 0.03 + i) * 0.25;
     const len = Math.max(w, h) * 0.62;
@@ -1528,9 +1572,17 @@ function drawEnergyStreams(t, rainbow = false) {
 
     fxCtx.save();
     fxCtx.lineCap = 'round';
-    const hue = rainbow ? ((t * 5 + i * 45) % 360) : 352;
-    fxCtx.strokeStyle = rainbow ? `hsla(${hue}, 100%, 55%, 0.55)` : 'rgba(220, 20, 45, 0.58)';
-    fxCtx.shadowColor = rainbow ? `hsl(${hue}, 100%, 55%)` : '#ff002b';
+    if (mode === 'rainbow') {
+      const hue = (t * 5 + i * 45) % 360;
+      fxCtx.strokeStyle = `hsla(${hue}, 100%, 55%, 0.55)`;
+      fxCtx.shadowColor = `hsl(${hue}, 100%, 55%)`;
+    } else if (mode === 'blue') {
+      fxCtx.strokeStyle = 'rgba(14, 165, 233, 0.58)';
+      fxCtx.shadowColor = '#38bdf8';
+    } else {
+      fxCtx.strokeStyle = 'rgba(220, 20, 45, 0.58)';
+      fxCtx.shadowColor = '#ff002b';
+    }
     fxCtx.shadowBlur = 22;
     fxCtx.lineWidth = 10 + Math.sin(t * 0.1 + i) * 4;
     fxCtx.beginPath();
@@ -1553,7 +1605,7 @@ function startParticleLoop() {
     fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
 
     if (continuousMode === 'ssr') {
-      drawEnergyStreams(fxTickTime, true);
+      drawEnergyStreams(fxTickTime, 'rainbow');
       if (Math.random() < 0.85) {
         particles.push({
           x: Math.random() * fxCanvas.width, y: -12,
@@ -1565,7 +1617,7 @@ function startParticleLoop() {
         });
       }
     } else if (continuousMode === 'sr') {
-      drawEnergyStreams(fxTickTime, false);
+      drawEnergyStreams(fxTickTime, 'red');
       if (Math.random() < 0.55) {
         particles.push({
           x: Math.random() * fxCanvas.width, y: fxCanvas.height + 10,
@@ -1575,8 +1627,19 @@ function startParticleLoop() {
           life: 1, decay: 0.013, gravity: -0.02, shape: 'circle', rot: 0, vrot: 0
         });
       }
+    } else if (continuousMode === 'sr-blue') {
+      drawEnergyStreams(fxTickTime, 'blue');
+      if (Math.random() < 0.65) {
+        particles.push({
+          x: Math.random() * fxCanvas.width, y: fxCanvas.height + 10,
+          vx: (Math.random() - 0.5) * 3, vy: -(4 + Math.random() * 5.5),
+          size: 3 + Math.random() * 5,
+          color: ['#38bdf8','#7dd3fc','#e0f2fe','#ffffff'][Math.floor(Math.random()*4)],
+          life: 1, decay: 0.013, gravity: -0.02, shape: 'shard', rot: Math.random()*6, vrot: 0.2
+        });
+      }
     } else if (continuousMode === 'aura') {
-      drawEnergyStreams(fxTickTime, false);
+      drawEnergyStreams(fxTickTime, 'red');
     }
 
     for (let i = slashes.length - 1; i >= 0; i--) {
@@ -1641,11 +1704,17 @@ const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 let waitPushResolve = null;
 let gachaRunId = 0;
 
-function triggerFlash(red = false) {
+function triggerFlash(color = 'white') {
   const f = document.getElementById('fxFlash');
-  f.classList.remove('bang', 'redbang');
+  f.classList.remove('bang', 'redbang', 'bluebang');
   void f.offsetWidth;
-  f.classList.add(red ? 'redbang' : 'bang');
+  if (color === 'red') f.classList.add('redbang');
+  else if (color === 'blue') f.classList.add('bluebang');
+  else f.classList.add('bang');
+}
+
+function setWhiteout(on) {
+  document.getElementById('fxWhiteout').classList.toggle('on', on);
 }
 
 function setLamps(cls) {
@@ -1662,9 +1731,10 @@ function setShutters(closed, crimson = false) {
   b.className = 'ps-shutter bottom' + (closed ? ' closed' : '') + (crimson ? ' crimson' : '');
 }
 
-function makeReelStripHTML() {
+function makeReelStripHTML(blue7 = false) {
+  const sym7 = blue7 ? '<div class="ps-sym s7-blue">7</div>' : '<div class="ps-sym s7">7</div>';
   const items = [
-    '<div class="ps-sym s7">7</div>',
+    sym7,
     '<div class="ps-sym sclam">🦪</div>',
     '<div class="ps-sym sbar">BAR</div>',
     '<div class="ps-sym sstar">★</div>'
@@ -1672,12 +1742,12 @@ function makeReelStripHTML() {
   return '<div class="ps-reel-strip">' + items.join('') + items.join('') + '</div>';
 }
 
-function lockReel(idx, mainHtml, topSym = 'BAR', botSym = '🦪') {
+function lockReel(idx, mainHtml, topSym = 'BAR', botSym = '🦪', slow = false) {
   const el = document.getElementById('reel' + idx);
   if (!el) return;
-  el.classList.remove('spinning', 'slow-spin');
+  el.classList.remove('spinning', 'slow-spin', 'hyper-spin');
   el.innerHTML = `
-    <div class="ps-reel-stopped">
+    <div class="ps-reel-stopped ${slow ? 'slow-lock' : ''}">
       <div class="sub-sym">${topSym}</div>
       <div class="main-sym">${mainHtml}</div>
       <div class="sub-sym">${botSym}</div>
@@ -1685,12 +1755,19 @@ function lockReel(idx, mainHtml, topSym = 'BAR', botSym = '🦪') {
   `;
 }
 
+function restartReelHyper(idx) {
+  const el = document.getElementById('reel' + idx);
+  if (!el) return;
+  el.innerHTML = makeReelStripHTML(true);
+  el.className = 'ps-reel hyper-spin';
+}
+
 function renderSlotMachineShell(mode = 'normal') {
   const isSilent = mode === 'silent';
   const isFullRot = mode === 'fullrot';
   const reelCls = isFullRot ? 'slow-spin' : 'spinning';
   return `
-    <div class="slot-machine ${isFullRot ? 'full-rot-glow' : ''}">
+    <div id="slotMachineBox" class="slot-machine ${isFullRot ? 'full-rot-glow' : ''}">
       <div class="slot-top-plate">
         <span>L MATEGAI SLOT</span>
         <span id="cabStatus">${isFullRot ? 'FULL ROTATION' : (isSilent ? '---' : 'SPINNING')}</span>
@@ -1700,8 +1777,8 @@ function renderSlotMachineShell(mode = 'normal') {
         <div id="lcdInner" class="lcd-inner" style="${isSilent ? 'background:#050507;' : (isFullRot ? 'background:radial-gradient(circle at 50% 50%, #5c0a14, #040406 82%);' : '')}">
           <div id="coreLayer" class="core-wrap ${isSilent ? 'dim' : (isFullRot ? 'active' : '')}">${darkCoreSVG()}</div>
           <div id="lcdCrack" class="lcd-crack-layer"></div>
-          <div id="lcdText" class="${isSilent ? '' : 'glitch-txt'}" style="position:relative;z-index:12;font-size:${isFullRot ? '26px' : (isSilent ? '16px' : '20px')};font-weight:900;letter-spacing:3px;color:${isFullRot ? '#fde047' : (isSilent ? '#6b7280' : '#e5e7eb')};">${isFullRot ? '全回転フリーズ!!' : 'サイズ計測中...'}</div>
-          <div id="lcdSub" style="position:relative;z-index:12;margin-top:6px;font-size:11px;letter-spacing:3px;color:${isFullRot ? '#fca5a5' : (isSilent ? '#4b5563' : '#9ca3af')};">${isFullRot ? 'PREMIUM 777 LOCKED' : 'ANALYZING LENGTH'}</div>
+          <div id="lcdText" class="${isSilent ? '' : 'glitch-txt'}" style="position:relative;z-index:12;font-size:${isFullRot ? '26px' : (isSilent ? '16px' : '20px')};font-weight:900;letter-spacing:3px;color:${isFullRot ? '#fde047' : (isSilent ? '#6b7280' : '#e5e7eb')};">${isFullRot ? '全回転フリーズ' : 'サイズ計測中...'}</div>
+          <div id="lcdSub" style="position:relative;z-index:12;margin-top:6px;font-size:11px;letter-spacing:3px;color:${isFullRot ? '#fca5a5' : (isSilent ? '#4b5563' : '#9ca3af')};">${isFullRot ? 'PREMIUM 777 SYNCHRONIZED' : 'ANALYZING LENGTH'}</div>
         </div>
       </div>
 
@@ -1736,8 +1813,8 @@ function renderSlotMachineShell(mode = 'normal') {
 }
 
 // ===== レアリティ＆演出分岐判定 =====
-// SR : 通常 80% / 復活逆転 20%
-// SSR: 通常 70% / ペカ(チャンス) 20% / 全回転フリーズ 10%
+// SR : 通常 80% / 青7復活 20%
+// SSR: 通常 70% / ペカ(チャンス) 20% / 全回転 10%
 function judgeRarity(cm) {
   if (state.force_next) {
     const f = state.force_next;
@@ -1760,10 +1837,10 @@ function judgeRarity(cm) {
   let variant = 'NORMAL';
   const roll = Math.random();
   if (rarity === 'SR') {
-    if (roll < 0.20) variant = 'SR_REVIVAL'; // 20%
+    if (roll < 0.20) variant = 'SR_REVIVAL';      // 20%（青7復活）
   } else if (rarity === 'SSR') {
-    if (roll < 0.10) variant = 'SSR_FREEZE';      // 10%（追加：レバーON即フリーズ全回転）
-    else if (roll < 0.30) variant = 'SSR_PEKA';   // 20%（チャンス：無音ペカり）
+    if (roll < 0.10) variant = 'SSR_FREEZE';      // 10%（全回転）
+    else if (roll < 0.30) variant = 'SSR_PEKA';   // 20%（無音ペカ）
     else variant = 'NORMAL';                      // 70%（通常SSR）
   }
   return { rarity, isRecord, variant };
@@ -1776,7 +1853,7 @@ async function playSsrFinale(runId, cm, isRecord, tag = '') {
   const stage = document.getElementById('fxStage');
 
   playSoundFile('kyuin', { volume: 1.0 });
-  triggerFlash(false);
+  triggerFlash('white');
   setLamps('ssr');
   rays.className = 'ps-rays ssr';
   continuousMode = 'ssr';
@@ -1801,7 +1878,6 @@ async function startGacha(cm) {
   ensureAudio();
   stopAllSounds(0.02);
 
-  // プレイヤー名を登録（未入力はGUEST）
   registerPlayerName(state.player_name);
   persist();
   renderPlayerChips();
@@ -1818,79 +1894,92 @@ async function startGacha(cm) {
   rays.className = 'ps-rays';
   stage.className = '';
   continuousMode = null;
+  setWhiteout(false);
   setShutters(false, false);
   startParticleLoop();
 
   // =========================================================================
-  // 【SSR 10% 追加演出】レバーON即フリーズ → 3リール同期「全回転」→ 777ビタ止まり → キュインSSR
+  // 【SSR 10% 全回転演出】
+  // 1秒回転 → ホワイトアウト → Onihime_Girl.mp3(7秒BGM) ＋ zenkaiten.mp3(5秒音声)
+  // → ゆっくり7揃い → 2秒後にPUSHボタン出現 → kyuin.mp3 でSSR確定
   // =========================================================================
   if (variant === 'SSR_FREEZE') {
+    // 1. まず1秒程度、通常回転
     setLamps('spin');
     stage.innerHTML = renderSlotMachineShell('normal');
-    playSoundFile('spin', { volume: 0.9, maxDuration: 0.35 });
+    playSoundFile('spin', { volume: 0.9, maxDuration: 1.2 });
     vib(40);
+    await sleep(1000); if (runId !== gachaRunId) return;
 
-    // 回転直後のわずか0.28秒でいきなりブチ切り即フリーズ!!
-    await sleep(280); if (runId !== gachaRunId) return;
-    stopAllSounds(0.01);
-    playSoundFile('sakibare', { volume: 1.0 });
-    vib([280, 50, 160]);
+    // 2. ホワイトアウト＆スピン音停止
+    stopSound('spin', 0.25);
+    setWhiteout(true);
+    vib(160);
+    await sleep(550); if (runId !== gachaRunId) return;
 
-    setLamps('');
-    bg.style.background = '#000';
-    stage.innerHTML = '<div class="ps-crt-line"></div>';
-    await sleep(500); if (runId !== gachaRunId) return;
-
-    stage.innerHTML = `
-      ${darkCoreSVG('ps-freeze-core')}
-      <div class="ps-freeze-txt">PREMIUM FREEZE</div>
-    `;
-    await sleep(1100); if (runId !== gachaRunId) return;
-
-    // 3リール同期スロー全回転突入!!
-    triggerFlash(true);
+    // 3. ホワイトアウト解除と同時に全回転スタート
+    //    背景BGM: Onihime_Girl.mp3（約7秒） + 音声: zenkaiten.mp3（5秒）
     continuousMode = 'aura';
-    bg.style.background = 'radial-gradient(circle at 50% 50%, #3b0714, #040406 82%)';
+    rays.className = 'ps-rays sr';
+    bg.style.background = 'radial-gradient(circle at 50% 50%, #450a14, #050408 82%)';
     stage.innerHTML = renderSlotMachineShell('fullrot');
+    setLamps('lv4');
 
-    const rotSteps = [
-      { key: 'charge1', seg: 1, lamp: 'lv1', color: '#60a5fa', txt: '全回転 // 777接近中' },
-      { key: 'charge2', seg: 2, lamp: 'lv2', color: '#c084fc', txt: '全回転 // 確定領域' },
-      { key: 'charge3', seg: 3, lamp: 'lv3', color: '#ff1744', txt: '全回転 // 極限同期!!' },
-      { key: 'charge4', seg: 4, lamp: 'lv4', color: '#fde047', txt: '7・7・7 降臨!!' }
+    playSoundFile('onihimeBgm', { volume: 0.72, maxDuration: 7.4 });
+    playSoundFile('zenkaitenVo', { volume: 1.0 });
+    setWhiteout(false);
+
+    // 5秒間の音声に合わせて、ゆっくり同期回転しながらゲージ昇格＆7接近
+    const zSteps = [
+      { seg: 1, lamp: 'lv1', color: '#60a5fa', txt: '全回転 // SYNCHRONIZING' },
+      { seg: 2, lamp: 'lv2', color: '#c084fc', txt: '全回転 // 777 接近中...' },
+      { seg: 3, lamp: 'lv3', color: '#ff1744', txt: '全回転 // 確定領域突入' },
+      { seg: 4, lamp: 'lv4', color: '#fde047', txt: '全回転 // 7・7・7 降臨' }
     ];
-    for (let i = 0; i < rotSteps.length; i++) {
-      const s = rotSteps[i];
-      playSoundFile(s.key, { volume: 1.0 });
+    for (let i = 0; i < zSteps.length; i++) {
+      const s = zSteps[i];
       setLamps(s.lamp);
-      stage.className = i >= 2 ? 'shake-md' : 'shake-sm';
       const segEl = document.getElementById('seg' + s.seg);
       if (segEl) segEl.className = 'ps-seg on-' + s.seg;
-      document.getElementById('gaugeLabel').innerHTML = `<span style="color:${s.color};">SYNC ROTATION</span>`;
-      document.getElementById('gaugeLv').innerHTML = `<span style="color:${s.color};">MAX ${s.seg}/4</span>`;
-      document.getElementById('lcdText').innerHTML = `<span style="color:${s.color};font-size:24px;">${s.txt}</span>`;
+      document.getElementById('gaugeLabel').innerHTML = `<span style="color:${s.color};">FULL ROTATION</span>`;
+      document.getElementById('gaugeLv').innerHTML = `<span style="color:${s.color};">${s.seg}/4</span>`;
+      document.getElementById('lcdText').innerHTML = `<span style="color:${s.color};font-size:23px;">${s.txt}</span>`;
       const crackEl = document.getElementById('lcdCrack');
       crackEl.innerHTML = crackSVG(s.seg);
       crackEl.classList.add('show');
-      spawnRing(s.color, 360 + i * 70);
-      vib(60 + i * 25);
-      await sleep(680); if (runId !== gachaRunId) return;
+      spawnRing(s.color, 340 + i * 65);
+      await sleep(1100); if (runId !== gachaRunId) return;
     }
 
-    // 3リール同時に赤7ビタ止まり!!
+    // 4. 約5秒のタイミングでゆっくり赤7・7・7が同時揃い!!
     const big7 = '<span class="ps-sym s7" style="font-size:56px;">7</span>';
-    lockReel(0, big7, '★', 'BAR');
-    lockReel(1, big7, '★', 'BAR');
-    lockReel(2, big7, '★', 'BAR');
-    triggerFlash(false);
+    lockReel(0, big7, '★', 'BAR', true);
+    lockReel(1, big7, '★', 'BAR', true);
+    lockReel(2, big7, '★', 'BAR', true);
+    document.getElementById('lcdText').innerHTML = '<span style="color:#fde047;font-size:30px;">★ 7・7・7 揃い ★</span>';
+    document.getElementById('lcdSub').textContent = 'PREMIUM SSR CONFIRMED';
+    triggerFlash('white');
     spawnSlash('#fde047'); spawnSlash('#ff003c');
-    stage.className = '';
-    await sleep(550); if (runId !== gachaRunId) return;
+    spawnRing('#fde047', 520);
+    vib([120, 40, 180]);
 
-    setShutters(true, true);
-    await sleep(230); if (runId !== gachaRunId) return;
-    setShutters(false, true);
+    // 5. 揃ってから2秒間、余韻を見せたあとにPUSHボタン出現（BGM計約7秒）
+    await sleep(2000); if (runId !== gachaRunId) return;
 
+    const pushLayer = document.createElement('div');
+    pushLayer.className = 'peka-push-layer';
+    pushLayer.innerHTML = `
+      <div class="ps-push-ring gold-ring" style="margin-top:0;">
+        <button class="ps-push-btn ssr-push" onclick="triggerPush()">押せ!!</button>
+      </div>
+    `;
+    stage.appendChild(pushLayer);
+    vib([80, 40, 80]);
+
+    await new Promise(resolve => { waitPushResolve = resolve; });
+    if (runId !== gachaRunId) return;
+
+    stopAllSounds(0.03);
     await playSsrFinale(runId, cm, isRecord, '🌌全回転');
     return;
   }
@@ -1914,14 +2003,12 @@ async function startGacha(cm) {
 
     await sleep(550); if (runId !== gachaRunId) return;
 
-    // ガコッ!! ＋ 左下 CHANCE ランプが突然ペカる!!
     playSoundFile('juggler', { volume: 1.0 });
     const lamp = document.getElementById('chanceLamp');
     if (lamp) lamp.classList.add('peka');
     bg.style.background = 'radial-gradient(circle at 26% 74%, rgba(217, 70, 239, 0.28), #050507 62%)';
     vib([180, 40, 120]);
 
-    // 2秒後にPUSHボタン出現
     await sleep(2000); if (runId !== gachaRunId) return;
 
     const pushLayer = document.createElement('div');
@@ -1943,7 +2030,7 @@ async function startGacha(cm) {
   }
 
   // =========================================================================
-  // 【通常＆SR復活ルート】0.0秒：スロット回転開始（floraphonic.mp3 を7秒再生）
+  // 【通常＆SR青7復活ルート】0.0秒：スロット回転開始（floraphonic.mp3 を7秒再生）
   // =========================================================================
   const isRevival = (variant === 'SR_REVIVAL');
   setLamps('spin');
@@ -1976,10 +2063,9 @@ async function startGacha(cm) {
     spawnRing('#ff1744', 280);
   }
 
-  // 5.0秒ぴったりまで回転継続
   await sleep(1600); if (runId !== gachaRunId) return;
 
-  // ===== 5.0秒〜7.0秒：4段階ステップアップ（SR復活はあえてLV.1止まり！） =====
+  // ===== 5.0秒〜7.0秒：4段階ステップアップ（SR復活はあえてLV.1止まり） =====
   const stepMeta = [
     { key: 'charge1', seg: 1, lamp: 'lv1', color: '#60a5fa', glow: '#1d4ed8', title: 'STEP 1 // BLUE',   sub: 'ENERGY CHARGE', shake: '' },
     { key: 'charge2', seg: 2, lamp: 'lv2', color: '#c084fc', glow: '#7e22ce', title: 'STEP 2 // PURPLE', sub: 'POWER RISING',  shake: 'shake-sm' },
@@ -2037,67 +2123,77 @@ async function startGacha(cm) {
     return;
   }
 
-  // ===== 【SR 20% 追加演出】フェイクN画面 → 突然ノイズ＆鉄シャッター → 復活逆転SR!! =====
+  // ===== 【SR 20% 復活演出】ハズレ目だと思ったら → CHANCE点灯 → 高速回転 → 青777揃い → SR =====
   if (isRevival) {
-    await sleep(340); if (runId !== gachaRunId) return;
-    playResultStinger('N');
+    // ハズレ目が止まって一瞬の静寂…
     setLamps('');
-    // 一瞬だけハズレ(N)に見せかけるフェイク画面
-    stage.innerHTML = `
-      <div class="ps-res-plate n">
-        <div class="ps-res-badge">APPRAISAL RESULT</div>
-        <div class="ps-res-rank">★ N ★</div>
-        <div class="ps-res-size" style="opacity:0.65;">--.-<span style="font-size:28px;"> cm</span></div>
-      </div>
-    `;
-    await sleep(950); if (runId !== gachaRunId) return;
+    await sleep(650); if (runId !== gachaRunId) return;
 
-    // 突然の赤フラッシュ＆復活ノイズ！
-    triggerFlash(true);
-    playSoundFile('charge4', { volume: 1.0 });
-    setShutters(true, true);
-    vib([120, 40, 180]);
-    await sleep(280); if (runId !== gachaRunId) return;
-    setShutters(false, true);
+    // ガコッ!! 左下の CHANCE ランプが突然点灯!!
+    playSoundFile('juggler', { volume: 1.0 });
+    const lamp = document.getElementById('chanceLamp');
+    if (lamp) lamp.classList.add('peka');
+    vib([160, 40, 100]);
+    await sleep(700); if (runId !== gachaRunId) return;
 
-    continuousMode = 'aura';
-    setLamps('lv3');
-    bg.style.background = 'radial-gradient(circle at 50% 50%, rgba(185,28,28,0.8), #050507 78%)';
-    stage.className = 'shake-sm';
-    spawnSlash('#fde047'); spawnSlash('#ff1744');
-    stage.innerHTML = `
-      <div class="ps-revival-banner">⚡ REBOOT // 復活逆転!! ⚡</div>
-      <div class="ps-push-ring">
-        <button class="ps-push-btn" onclick="triggerPush()">押せ!!</button>
-      </div>
-    `;
+    // 3リール超高速再回転スタート!!
+    triggerFlash('blue');
+    setLamps('blue-rush');
+    rays.className = 'ps-rays sr-blue';
+    continuousMode = 'sr-blue';
+    bg.style.background = 'radial-gradient(circle at 50% 50%, rgba(2,132,199,0.72), #040914 82%)';
+    const box = document.getElementById('slotMachineBox');
+    if (box) box.classList.add('blue-rush-glow');
+    document.getElementById('cabStatus').textContent = 'REVIVAL RUSH!!';
+    document.getElementById('coreLayer').innerHTML = darkCoreSVG('', true);
+    document.getElementById('coreLayer').classList.add('active');
+    document.getElementById('lcdInner').style.background = 'radial-gradient(circle at 50% 50%, #0369a1, #030712 82%)';
+    document.getElementById('lcdText').innerHTML = '<div class="ps-step-txt" style="color:#7dd3fc;text-shadow:0 0 24px #0284c7;">⚡ REVIVAL!! ⚡</div>';
+    document.getElementById('lcdSub').textContent = 'BLUE 777 OVERDRIVE';
+    stage.className = 'shake-md';
 
-    await new Promise(resolve => { waitPushResolve = resolve; });
-    if (runId !== gachaRunId) return;
+    restartReelHyper(0);
+    restartReelHyper(1);
+    restartReelHyper(2);
+    playSoundFile('charge3', { volume: 0.9 });
+    spawnRing('#38bdf8', 420);
+    await sleep(900); if (runId !== gachaRunId) return;
 
+    // 青色の 7・7・7 が順番にズドン・ズドン・ズドンと揃う!!
+    const blue7 = '<span class="ps-sym s7-blue" style="font-size:56px;">7</span>';
+    lockReel(0, blue7, '★', 'BAR');
+    spawnRing('#38bdf8', 320);
+    vib(60);
+    await sleep(260); if (runId !== gachaRunId) return;
+
+    lockReel(1, blue7, '★', 'BAR');
+    spawnRing('#7dd3fc', 380);
+    vib(80);
+    await sleep(260); if (runId !== gachaRunId) return;
+
+    lockReel(2, blue7, '★', 'BAR');
+
+    // 青777揃い完成!! power_up2.mp3 炸裂!!
     playSoundFile('srPower', { volume: 1.0 });
-    triggerFlash(false);
-    setLamps('lv4');
+    triggerFlash('white');
     stage.className = 'shake-lg';
-    rays.className = 'ps-rays sr';
-    continuousMode = 'sr';
-    bg.style.background = 'radial-gradient(circle at 50% 50%, rgba(220,38,38,0.85), #140406 82%)';
-    spawnSlash('#fde047'); spawnSlash('#ff1744'); spawnSlash('#ffffff');
-    spawnRing('#fde047', 540);
-    spawnRing('#ff1744', 400);
-    spawnBurst(90, ['#ff1744', '#fde047', '#fb923c', '#ffffff'], 18);
+    document.getElementById('lcdText').innerHTML = '<div class="ps-step-txt" style="color:#e0f2fe;font-size:30px;text-shadow:0 0 28px #38bdf8;">★ 青7・7・7 揃い ★</div>';
+    document.getElementById('lcdSub').textContent = 'SUPER RARE CONFIRMED';
+    spawnSlash('#38bdf8'); spawnSlash('#7dd3fc'); spawnSlash('#ffffff');
+    spawnRing('#ffffff', 540);
+    spawnRing('#38bdf8', 420);
+    spawnBurst(95, ['#38bdf8', '#7dd3fc', '#e0f2fe', '#fde047', '#ffffff'], 18);
     vib([140, 40, 240]);
 
-    stage.innerHTML = `<div class="ps-step-txt glitch-txt" style="font-size:44px;color:#fde047;">REVIVAL SR!!</div>`;
-    await sleep(950); if (runId !== gachaRunId) return;
+    await sleep(1100); if (runId !== gachaRunId) return;
     stage.className = '';
-    showFinalResult('SR', cm, isRecord, '⚡復活');
+    showFinalResult('SR', cm, isRecord, '💙青7復活');
     return;
   }
 
   // ===== SR（通常80%）：錆びた鉄シャッター → PUSHボタン → power_up2.mp3 =====
   if (rarity === 'SR') {
-    triggerFlash(true);
+    triggerFlash('red');
     setShutters(true, true);
     await sleep(260); if (runId !== gachaRunId) return;
     setShutters(false, true);
@@ -2117,7 +2213,7 @@ async function startGacha(cm) {
     if (runId !== gachaRunId) return;
 
     playSoundFile('srPower', { volume: 1.0 });
-    triggerFlash(false);
+    triggerFlash('white');
     setLamps('lv4');
     stage.className = 'shake-lg';
     rays.className = 'ps-rays sr';
@@ -2181,7 +2277,7 @@ async function startGacha(cm) {
     `;
     await sleep(820); if (runId !== gachaRunId) return;
 
-    triggerFlash(true);
+    triggerFlash('red');
     stage.className = 'shake-md';
     spawnSlash('#ff002b'); spawnSlash('#ffffff');
     spawnRing('#ff002b', 480);
@@ -2219,20 +2315,22 @@ function showFinalResult(rarity, cm, isRecord, tag = '') {
   renderHistory();
 
   const stage = document.getElementById('fxStage');
-  const rLow = rarity.toLowerCase();
+  const isBlueSr = (rarity === 'SR' && tag === '💙青7復活');
+  const plateClass = isBlueSr ? 'sr-blue' : rarity.toLowerCase();
   if (rarity === 'SSR') continuousMode = 'ssr';
+  else if (isBlueSr) continuousMode = 'sr-blue';
   else if (rarity === 'SR') continuousMode = 'sr';
 
   let badge = 'APPRAISAL RESULT';
   if (isRecord) badge = `🏆 NEW RECORD${tag ? ' // ' + tag : ''} 🏆`;
   else if (tag === '🌌全回転') badge = '🌌 FULL ROTATION // PREMIUM SSR 🌌';
   else if (tag === '✨ペカ')   badge = '✨ CHANCE LAMP 告知 // PREMIUM SSR ✨';
-  else if (tag === '⚡復活')   badge = '⚡ REVIVAL // 復活逆転 SR ⚡';
+  else if (tag === '💙青7復活') badge = '💙 BLUE 777 // 復活逆転 SR 💙';
   else if (rarity === 'SSR')   badge = '👑 PREMIUM SSR // 超大物確定 👑';
   else if (rarity === 'SR')    badge = '🔥 SUPER RARE // 大物確定 🔥';
 
   stage.innerHTML = `
-    <div class="ps-res-plate ${rLow}">
+    <div class="ps-res-plate ${plateClass}">
       <div class="ps-res-badge">${badge}</div>
       <div class="ps-res-player">PLAYER: ${escapeHtml(player)} / ${time}</div>
       <div class="ps-res-rank ${rarity === 'SSR' ? 'ssr-gold' : ''}">★ ${rarity} ★</div>
@@ -2255,6 +2353,7 @@ function closeOverlay() {
   waitPushResolve = null;
   stopAllSounds(0.08);
   stopParticleLoop();
+  setWhiteout(false);
   document.getElementById('fxOverlay').className = '';
   if (isFrozen) retakePhoto();
 }
@@ -2272,7 +2371,8 @@ function applyConfigUI() {
   document.querySelectorAll('[data-force]').forEach(b => {
     const f = b.dataset.force;
     const isSel = f === state.force_next;
-    b.classList.toggle('sel', isSel && f !== 'SSR_PEKA' && f !== 'SSR_FREEZE');
+    b.classList.toggle('sel', isSel && f !== 'SSR_PEKA' && f !== 'SSR_FREEZE' && f !== 'SR_REVIVAL');
+    b.classList.toggle('blue-sel', isSel && f === 'SR_REVIVAL');
     b.classList.toggle('peka-sel', isSel && f === 'SSR_PEKA');
     b.classList.toggle('gold-sel', isSel && f === 'SSR_FREEZE');
   });
@@ -2305,7 +2405,6 @@ function renderHistory() {
     return;
   }
 
-  // サイズTOP3ランキング表示
   const top3 = [...state.history].sort((a, b) => Number(b.cm) - Number(a.cm)).slice(0, 3);
   const medals = ['🥇', '🥈', '🥉'];
   rankEl.classList.remove('hidden');
