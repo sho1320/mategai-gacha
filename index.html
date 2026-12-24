@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>MATEGAI GHOUL // 鉄筐体スロット</title>
+<title>MATEGAI SLOT // 鉄筐体計測スロット</title>
 <style>
   :root {
     --iron-dark: #0a0b0e;
     --iron-mid: #1a1c21;
     --iron-light: #2e323a;
     --rust: #4a2515;
-    --blood: #dc2626;
-    --blood-bright: #ff1744;
+    --crimson: #dc2626;
+    --crimson-bright: #ff1744;
     --gold: #d4a74a;
     --grunge-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.14'/%3E%3C/svg%3E");
   }
@@ -50,7 +50,7 @@
     color: #e5e7eb;
     text-shadow: 0 2px 2px #000, 0 0 12px rgba(220, 38, 38, 0.75);
   }
-  .mg-title span { color: var(--blood-bright); }
+  .mg-title span { color: var(--crimson-bright); }
   .mg-sound-btn {
     font-size: 11px; font-weight: 900; padding: 6px 11px; border-radius: 4px;
     border: 1px solid #ef4444; letter-spacing: 1px; cursor: pointer; color: #fff;
@@ -100,7 +100,7 @@
   .mg-card-title {
     font-size: 13px; font-weight: 900; letter-spacing: 1.5px; margin-bottom: 8px;
     color: #c7cbd4; text-transform: uppercase;
-    padding-left: 8px; border-left: 3px solid var(--blood);
+    padding-left: 8px; border-left: 3px solid var(--crimson);
   }
 
   .mg-canvas-wrap {
@@ -195,7 +195,7 @@
   .hidden { display: none !important; }
 
   /* =========================================================
-     実機スマスロ筐体・東京喰種風 演出オーバーレイ
+     実機スマスロ筐体・ダーク＆重厚 演出オーバーレイ
   ========================================================= */
   #fxOverlay {
     position: fixed; inset: 0; z-index: 9999; display: none;
@@ -241,7 +241,7 @@
   }
   @keyframes psSpin { to { transform: rotate(360deg); } }
 
-  /* パーティクル＆赫子触手＆稲妻キャンバス */
+  /* パーティクル＆オーラ＆斬撃キャンバス */
   #fxCanvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 6; pointer-events: none; }
 
   /* 筐体・四方スリットLEDランプ（上下＋左右サイドバー） */
@@ -319,7 +319,7 @@
     text-shadow: 0 0 8px rgba(239,68,68,0.8);
   }
 
-  /* 上部メイン液晶モニター（東京喰種ダーク演出エリア） */
+  /* 上部メイン液晶モニター */
   .slot-lcd-bezel {
     position: relative; width: 100%; height: 196px; border-radius: 8px; overflow: hidden;
     background: #040406;
@@ -327,7 +327,6 @@
     box-shadow: inset 0 0 32px #000, 0 0 0 1px #111;
     margin-bottom: 10px;
   }
-  /* 走査線＆汚れガラス反射 */
   .slot-lcd-bezel::after {
     content: ""; position: absolute; inset: 0; z-index: 15; pointer-events: none;
     background:
@@ -346,16 +345,16 @@
   }
   .lcd-crack-layer.show { opacity: 1; }
 
-  /* 赫眼（せきがん）SVG */
-  .kakugan-wrap {
+  /* ダークコア紋章SVG */
+  .core-wrap {
     position: absolute; inset: 0; z-index: 4; display: flex; align-items: center; justify-content: center;
-    pointer-events: none; opacity: 0.25; transition: opacity 0.25s, transform 0.3s;
+    pointer-events: none; opacity: 0.22; transition: opacity 0.25s, transform 0.3s;
   }
-  .kakugan-wrap.active { opacity: 0.92; animation: eyeOpen 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-  @keyframes eyeOpen {
-    0% { transform: scaleY(0.04) scaleX(1.15); opacity: 0; }
-    60% { transform: scaleY(1.08) scaleX(1); opacity: 1; }
-    100% { transform: scaleY(1) scaleX(1); opacity: 0.95; }
+  .core-wrap.active { opacity: 0.92; animation: coreAwaken 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+  @keyframes coreAwaken {
+    0% { transform: scale(0.45) rotate(-25deg); opacity: 0; }
+    65% { transform: scale(1.08) rotate(4deg); opacity: 1; }
+    100% { transform: scale(1) rotate(0deg); opacity: 0.95; }
   }
 
   /* RGBグリッチ文字 */
@@ -377,21 +376,17 @@
     border: 3px solid #454a57;
     box-shadow: inset 0 0 28px #000, 0 4px 12px rgba(0,0,0,0.85);
   }
-  /* 中央ペイライン */
   .slot-reels-frame::before {
     content: ""; position: absolute; left: 4px; right: 4px; top: 50%; height: 2px;
     background: rgba(239, 68, 68, 0.45); z-index: 8; pointer-events: none;
     box-shadow: 0 0 8px #ef4444;
   }
-  .ps-reels {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
-  }
+  .ps-reels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
   .ps-reel {
     position: relative; height: 132px; overflow: hidden; border-radius: 4px;
     background: linear-gradient(180deg, #17171b 0%, #c8c4bc 20%, #ebe7df 50%, #c4bfb5 80%, #17171b 100%);
     border: 2px solid #525763;
   }
-  /* ドラムの立体カーブ影＋微細な汚れ */
   .ps-reel::after {
     content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 6;
     background:
@@ -413,10 +408,10 @@
     color: #b91c1c; -webkit-text-stroke: 1.5px #111;
     text-shadow: 0 2px 0 #450a0a, 0 0 12px rgba(255, 23, 68, 0.9);
   }
-  .ps-sym.sghoul {
-    font-size: 30px; color: #111; background: radial-gradient(circle, #dc2626 35%, #111 72%);
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    filter: drop-shadow(0 1px 0 #000);
+  .ps-sym.sstar {
+    font-size: 36px;
+    color: #1e3a8a; -webkit-text-stroke: 1px #0f172a;
+    text-shadow: 0 0 10px rgba(59, 130, 246, 0.8);
   }
   .ps-sym.sbar {
     font-size: 16px; background: #0f1115; color: #f87171; padding: 5px 8px;
@@ -425,7 +420,6 @@
   }
   .ps-sym.sclam { font-size: 32px; filter: contrast(1.25) drop-shadow(0 2px 2px rgba(0,0,0,0.6)); }
 
-  /* 停止時の上中下3コマ表示 */
   .ps-reel-stopped {
     height: 132px; display: flex; flex-direction: column; justify-content: center; align-items: center;
     animation: reelBounce 0.2s ease-out;
@@ -470,7 +464,7 @@
     100% { transform: scale(1); opacity: 1; }
   }
 
-  /* 白・血赤フラッシュ膜 */
+  /* 白・真紅フラッシュ膜 */
   #fxFlash { position: absolute; inset: 0; z-index: 55; background: #fff; opacity: 0; pointer-events: none; }
   #fxFlash.bang { animation: flashBang 0.38s ease-out forwards; }
   #fxFlash.redbang { background: #ff002b; animation: flashBang 0.45s ease-out forwards; }
@@ -497,7 +491,7 @@
     box-shadow: inset 0 0 45px #000, 0 0 32px rgba(220,38,38,0.85);
   }
 
-  /* 東京喰種風・CCGハザード警告背景 */
+  /* 赤黒ハザード警告背景 */
   .ps-warn-bg {
     background-color: #140204 !important;
     background-image:
@@ -523,7 +517,7 @@
     border: 1px solid #ff1744;
   }
 
-  /* 実機パチスロ PUSH ボタン（錆鉄リング＋赫眼発光ボタン） */
+  /* 実機パチスロ PUSH ボタン（錆鉄リング＋真紅コア発光ボタン） */
   .ps-push-ring {
     position: relative; margin-top: 24px; width: 238px; height: 238px;
     display: flex; align-items: center; justify-content: center;
@@ -545,20 +539,20 @@
       0 0 48px rgba(220, 38, 38, 0.9);
     animation: pushThrob 0.26s infinite alternate;
   }
-  /* SSR専用：黒地に真紅に光る「赫眼PUSH」 */
+  /* SSR専用：黒鉄ベースに真紅リングが脈動する重厚クリムゾンPUSH */
   .ps-push-btn.ssr-push {
-    border-color: #dc2626;
+    border-color: #fde047;
     background:
-      radial-gradient(circle at 50% 50%, #050507 0 18%, #ff002b 22% 44%, #7f0015 49% 56%, #09090c 60% 100%);
+      radial-gradient(circle at 50% 50%, #140407 0 28%, #ff002b 34% 48%, #7f0015 54% 66%, #0b0b0f 74% 100%);
     box-shadow:
       inset 0 0 28px rgba(255, 0, 43, 0.85),
       0 0 65px rgba(255, 0, 43, 0.95);
-    text-shadow: 0 0 16px #000, 0 0 24px #fff;
+    text-shadow: 0 0 16px #000, 0 0 24px #fde047;
   }
   .ps-push-btn:active { transform: scale(0.91); }
   @keyframes pushThrob { from { transform: scale(1); } to { transform: scale(1.07); } }
 
-  /* プチュン暗転ライン＆フリーズ開眼演出 */
+  /* プチュン暗転ライン＆フリーズ演出 */
   .ps-crt-line {
     width: 100%; height: 100%; background: #fff; position: absolute; inset: 0; margin: auto;
     z-index: 60; animation: crtShut 0.34s forwards ease-in;
@@ -568,10 +562,10 @@
     50% { height: 4px; width: 100%; opacity: 1; }
     100% { height: 2px; width: 0%; opacity: 0; }
   }
-  .ps-freeze-eye {
-    width: 280px; max-width: 82vw;
+  .ps-freeze-core {
+    width: 220px; max-width: 72vw;
     filter: drop-shadow(0 0 32px rgba(255, 0, 43, 0.95));
-    animation: eyeOpen 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation: coreAwaken 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   }
   .ps-freeze-txt {
     margin-top: 14px; font-size: 38px; font-weight: 900; letter-spacing: 8px; color: #fff;
@@ -642,7 +636,7 @@
 </head>
 <body>
   <div class="mg-head">
-    <h1 class="mg-title">MATEGAI <span>GHOUL</span> // 捕食計測</h1>
+    <h1 class="mg-title">MATEGAI <span>SLOT</span> // 計測機</h1>
     <button id="soundBtn" class="mg-sound-btn" onclick="toggleSound()">🔊 音声ON</button>
   </div>
 
@@ -681,7 +675,7 @@
         <button class="mg-btn mg-btn-sub" onclick="retakePhoto()">🔄 撮り直す</button>
         <button class="mg-btn mg-btn-sub" onclick="clearPoints()">📍 点を選び直す</button>
       </div>
-      <button id="btnGachaCam" class="mg-btn mg-btn-fire" style="margin-top:10px;" disabled onclick="startGacha(measuredCm)">⚡ LEVER ON // 捕食判定開始</button>
+      <button id="btnGachaCam" class="mg-btn mg-btn-fire" style="margin-top:10px;" disabled onclick="startGacha(measuredCm)">⚡ LEVER ON // 計測スタート</button>
     </div>
   </div>
 
@@ -700,7 +694,7 @@
       <button class="mg-mini" onclick="stepManual(0.1)">+0.1</button>
       <button class="mg-mini" onclick="stepManual(0.5)">+0.5</button>
     </div>
-    <button class="mg-btn mg-btn-fire" onclick="startGacha(parseFloat(manualRange.value))">⚡ LEVER ON // 捕食判定開始</button>
+    <button class="mg-btn mg-btn-fire" onclick="startGacha(parseFloat(manualRange.value))">⚡ LEVER ON // 計測スタート</button>
   </div>
 
   <!-- 釣果履歴（データカウンター風） -->
@@ -767,7 +761,7 @@ function persist() {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
 }
 
-// ===== 音源管理（Web Audio API 事前デコード＋フォールバック・完全維持） =====
+// ===== 音源管理（Web Audio API 事前デコード＋フォールバック） =====
 const SOUND_FILES = {
   spin:     'floraphonic.mp3',
   charge1:  'charge_3_1.wav',
@@ -1103,36 +1097,33 @@ function updateManual(val) {
 }
 function stepManual(delta) { updateManual(parseFloat(document.getElementById('manualRange').value) + delta); }
 
-// ===== 東京喰種風・SVGパーツ（赫眼 / 亀裂クラック） =====
-function kakuganSVG(sizeClass = '') {
+// ===== ダーク・スタイリッシュSVGパーツ（覚醒コア紋章 / 液晶亀裂クラック） =====
+function darkCoreSVG(sizeClass = '') {
   return `
-    <svg class="${sizeClass}" viewBox="0 0 260 130" xmlns="http://www.w3.org/2000/svg">
+    <svg class="${sizeClass}" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
       <defs>
-        <radialGradient id="irisGrad" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#050507"/>
-          <stop offset="28%" stop-color="#050507"/>
-          <stop offset="34%" stop-color="#ff1744"/>
-          <stop offset="72%" stop-color="#b91c1c"/>
-          <stop offset="94%" stop-color="#450a0a"/>
-          <stop offset="100%" stop-color="#0a0a0d"/>
+        <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ffffff"/>
+          <stop offset="16%" stop-color="#ff1744"/>
+          <stop offset="52%" stop-color="#991b1b"/>
+          <stop offset="85%" stop-color="#2a0408"/>
+          <stop offset="100%" stop-color="#050507" stop-opacity="0"/>
         </radialGradient>
-        <filter id="redGlow">
+        <filter id="crimsonBlur">
           <feGaussianBlur stdDeviation="3.5" result="b"/>
           <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
         </filter>
       </defs>
-      <!-- 黒い強膜（赫眼ベース） -->
-      <path d="M12,65 Q130,-10 248,65 Q130,140 12,65 Z" fill="#070709" stroke="#2c1216" stroke-width="3"/>
-      <!-- 血管ライン -->
-      <g stroke="#b91c1c" stroke-width="1.4" fill="none" opacity="0.85">
-        <path d="M24,65 Q52,55 78,60 M40,74 Q64,70 84,67 M28,58 Q56,48 76,52"/>
-        <path d="M236,65 Q208,54 182,60 M220,75 Q196,70 176,66 M232,57 Q204,48 184,52"/>
-      </g>
-      <!-- 真紅の虹彩 -->
-      <circle cx="130" cy="65" r="39" fill="url(#irisGrad)" filter="url(#redGlow)"/>
-      <circle cx="130" cy="65" r="36" fill="none" stroke="#ff5252" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.7"/>
-      <circle cx="130" cy="65" r="13" fill="#040406"/>
-      <circle cx="141" cy="54" r="4.5" fill="#ffffff" opacity="0.85"/>
+      <!-- 外周ダークリング -->
+      <circle cx="110" cy="110" r="88" fill="none" stroke="#3f1419" stroke-width="5"/>
+      <circle cx="110" cy="110" r="80" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="18 8 4 8" filter="url(#crimsonBlur)"/>
+      <!-- 鋭利な菱形ブレード -->
+      <polygon points="110,10 124,96 210,110 124,124 110,210 96,124 10,110 96,96" fill="#09090d" stroke="#ef4444" stroke-width="2.5" filter="url(#crimsonBlur)"/>
+      <!-- 内周コア -->
+      <circle cx="110" cy="110" r="46" fill="url(#coreGlow)" filter="url(#crimsonBlur)"/>
+      <circle cx="110" cy="110" r="32" fill="none" stroke="#fde047" stroke-width="1.5" stroke-dasharray="6 4" opacity="0.8"/>
+      <!-- 中央エンブレム7 -->
+      <text x="110" y="128" text-anchor="middle" font-family="system-ui, sans-serif" font-style="italic" font-weight="900" font-size="56" fill="#ffffff" stroke="#7f1d1d" stroke-width="2">7</text>
     </svg>
   `;
 }
@@ -1153,14 +1144,14 @@ function crackSVG(level = 1) {
   `;
 }
 
-// ===== Canvas パーティクル・斬撃・赫子（うねる紅蓮エネルギー）エンジン =====
+// ===== Canvas パーティクル・斬撃・紅蓮オーラエンジン =====
 const fxCanvas = document.getElementById('fxCanvas');
 const fxCtx = fxCanvas.getContext('2d');
 let particles = [];
 let rings = [];
 let slashes = [];
 let fxRaf = null;
-let continuousMode = null; // 'sr' | 'ssr' | 'kagune' | null
+let continuousMode = null; // 'sr' | 'ssr' | 'aura' | null
 let fxTickTime = 0;
 
 function resizeFxCanvas() {
@@ -1196,7 +1187,7 @@ function spawnSlash(color = '#ff1744') {
   slashes.push({ x1, y1, x2, y2, color, life: 1 });
 }
 
-function drawKaguneTendrils(t, rainbow = false) {
+function drawEnergyStreams(t, rainbow = false) {
   const w = fxCanvas.width, h = fxCanvas.height;
   const cx = w / 2, cy = h / 2;
   const count = rainbow ? 8 : 5;
@@ -1235,7 +1226,7 @@ function startParticleLoop() {
     fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
 
     if (continuousMode === 'ssr') {
-      drawKaguneTendrils(fxTickTime, true);
+      drawEnergyStreams(fxTickTime, true);
       if (Math.random() < 0.85) {
         particles.push({
           x: Math.random() * fxCanvas.width, y: -12,
@@ -1247,7 +1238,7 @@ function startParticleLoop() {
         });
       }
     } else if (continuousMode === 'sr') {
-      drawKaguneTendrils(fxTickTime, false);
+      drawEnergyStreams(fxTickTime, false);
       if (Math.random() < 0.55) {
         particles.push({
           x: Math.random() * fxCanvas.width, y: fxCanvas.height + 10,
@@ -1257,8 +1248,8 @@ function startParticleLoop() {
           life: 1, decay: 0.013, gravity: -0.02, shape: 'circle', rot: 0, vrot: 0
         });
       }
-    } else if (continuousMode === 'kagune') {
-      drawKaguneTendrils(fxTickTime, false);
+    } else if (continuousMode === 'aura') {
+      drawEnergyStreams(fxTickTime, false);
     }
 
     for (let i = slashes.length - 1; i >= 0; i--) {
@@ -1318,7 +1309,7 @@ function stopParticleLoop() {
   fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
 }
 
-// ===== 重厚パチスロ・東京喰種風 演出コントローラー =====
+// ===== 重厚パチスロ演出コントローラー =====
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 let waitPushResolve = null;
 let gachaRunId = 0;
@@ -1349,7 +1340,7 @@ function makeReelStripHTML() {
     '<div class="ps-sym s7">7</div>',
     '<div class="ps-sym sclam">🦪</div>',
     '<div class="ps-sym sbar">BAR</div>',
-    '<div class="ps-sym sghoul">喰</div>'
+    '<div class="ps-sym sstar">★</div>'
   ];
   return '<div class="ps-reel-strip">' + items.join('') + items.join('') + '</div>';
 }
@@ -1412,17 +1403,17 @@ async function startGacha(cm) {
   stage.innerHTML = `
     <div class="slot-machine">
       <div class="slot-top-plate">
-        <span>L MATEGAI GHOUL</span>
-        <span id="cabStatus">ROTATING</span>
+        <span>L MATEGAI SLOT</span>
+        <span id="cabStatus">SPINNING</span>
       </div>
 
       <!-- 上部液晶モニター -->
       <div class="slot-lcd-bezel">
         <div id="lcdInner" class="lcd-inner">
-          <div id="kakuganLayer" class="kakugan-wrap">${kakuganSVG()}</div>
+          <div id="coreLayer" class="core-wrap">${darkCoreSVG()}</div>
           <div id="lcdCrack" class="lcd-crack-layer"></div>
-          <div id="lcdText" class="glitch-txt" style="font-size:20px;color:#e5e7eb;">捕食計測中...</div>
-          <div id="lcdSub" style="position:relative;z-index:12;margin-top:6px;font-size:11px;letter-spacing:3px;color:#9ca3af;">RC VALUE SCANNING</div>
+          <div id="lcdText" class="glitch-txt" style="font-size:20px;color:#e5e7eb;">サイズ計測中...</div>
+          <div id="lcdSub" style="position:relative;z-index:12;margin-top:6px;font-size:11px;letter-spacing:3px;color:#9ca3af;">ANALYZING LENGTH</div>
         </div>
       </div>
 
@@ -1438,7 +1429,7 @@ async function startGacha(cm) {
       <!-- 4段階チャージランプ -->
       <div class="ps-gauge-wrap">
         <div class="ps-gauge-label">
-          <span id="gaugeLabel">RC LEVEL // STANDBY</span>
+          <span id="gaugeLabel">CHARGE // STANDBY</span>
           <span id="gaugeLv">LV.0</span>
         </div>
         <div class="ps-gauge">
@@ -1455,23 +1446,23 @@ async function startGacha(cm) {
   await sleep(1800); if (runId !== gachaRunId) return;
   const leftSym = (rarity === 'SSR' || rarity === 'SR')
     ? '<span class="ps-sym s7" style="font-size:54px;">7</span>'
-    : (rarity === 'R' ? '<span class="ps-sym sghoul" style="font-size:40px;">喰</span>' : '<span class="ps-sym sclam">🦪</span>');
+    : (rarity === 'R' ? '<span class="ps-sym sstar" style="font-size:44px;">★</span>' : '<span class="ps-sym sclam">🦪</span>');
   lockReel(0, leftSym, 'BAR', '🦪');
   vib(35);
 
   await sleep(1600); if (runId !== gachaRunId) return;
   const rightSym = (rarity === 'SSR' || rarity === 'SR')
     ? '<span class="ps-sym s7" style="font-size:54px;">7</span>'
-    : (rarity === 'R' ? '<span class="ps-sym sghoul" style="font-size:40px;">喰</span>' : '<span class="ps-sym sbar">BAR</span>');
+    : (rarity === 'R' ? '<span class="ps-sym sstar" style="font-size:44px;">★</span>' : '<span class="ps-sym sbar">BAR</span>');
   lockReel(2, rightSym, '🦪', 'BAR');
   vib(45);
 
-  // SR / SSR は 7 テンパイで赫眼が開眼＆液晶が赤く脈動
+  // SR / SSR は 7 テンパイでダークコア覚醒＆液晶が赤く脈動
   if (rarity === 'SSR' || rarity === 'SR') {
     document.getElementById('cabStatus').textContent = '7 REACH!!';
-    document.getElementById('kakuganLayer').classList.add('active');
-    document.getElementById('lcdText').innerHTML = '<span style="color:#ff1744;font-size:28px;">7 テンパイ // 赫眼覚醒</span>';
-    document.getElementById('lcdSub').textContent = 'KAKUGAN TRIGGERED';
+    document.getElementById('coreLayer').classList.add('active');
+    document.getElementById('lcdText').innerHTML = '<span style="color:#ff1744;font-size:28px;">7 テンパイ // REACH!!</span>';
+    document.getElementById('lcdSub').textContent = 'CHANCE TRIGGERED';
     document.getElementById('lcdInner').style.background = 'radial-gradient(circle at 50% 50%, #450a0a, #040406 80%)';
     spawnSlash('#ff1744');
     spawnRing('#ff1744', 280);
@@ -1482,10 +1473,10 @@ async function startGacha(cm) {
 
   // ===== 5.0秒〜7.0秒：4段階ステップアップ（charge_3_1 〜 charge_3_4） =====
   const stepMeta = [
-    { key: 'charge1', seg: 1, lamp: 'lv1', color: '#60a5fa', glow: '#1d4ed8', title: '侵食 LV.1', sub: 'CRACK DETECTED', shake: '' },
-    { key: 'charge2', seg: 2, lamp: 'lv2', color: '#c084fc', glow: '#7e22ce', title: '侵食 LV.2', sub: 'RC CELLS RISING', shake: 'shake-sm' },
-    { key: 'charge3', seg: 3, lamp: 'lv3', color: '#ff1744', glow: '#b91c1c', title: '暴走 LV.3!!', sub: 'KAGUNE OVERFLOW', shake: 'shake-md' },
-    { key: 'charge4', seg: 4, lamp: 'lv4', color: '#fde047', glow: '#ff002b', title: '極限覚醒 MAX!!', sub: 'ONE-EYED KING LIMIT', shake: 'shake-lg' }
+    { key: 'charge1', seg: 1, lamp: 'lv1', color: '#60a5fa', glow: '#1d4ed8', title: 'STEP 1 // BLUE',   sub: 'ENERGY CHARGE',   shake: '' },
+    { key: 'charge2', seg: 2, lamp: 'lv2', color: '#c084fc', glow: '#7e22ce', title: 'STEP 2 // PURPLE', sub: 'POWER RISING',    shake: 'shake-sm' },
+    { key: 'charge3', seg: 3, lamp: 'lv3', color: '#ff1744', glow: '#b91c1c', title: 'STEP 3 // RED!!',  sub: 'OVER HEAT',       shake: 'shake-md' },
+    { key: 'charge4', seg: 4, lamp: 'lv4', color: '#fde047', glow: '#ff002b', title: 'STEP 4 // MAX!!',  sub: 'LIMIT BREAK!!',   shake: 'shake-lg' }
   ];
   const maxStep = rarity === 'SSR' ? 4 : (rarity === 'SR' ? 3 : (rarity === 'R' ? 2 : 1));
   const intervalMs = Math.floor(2000 / maxStep);
@@ -1498,7 +1489,7 @@ async function startGacha(cm) {
 
     const segEl = document.getElementById('seg' + m.seg);
     if (segEl) segEl.className = 'ps-seg on-' + m.seg;
-    document.getElementById('gaugeLabel').innerHTML = `<span style="color:${m.color};">RC CHARGE</span>`;
+    document.getElementById('gaugeLabel').innerHTML = `<span style="color:${m.color};">CHARGE</span>`;
     document.getElementById('gaugeLv').innerHTML = `<span style="color:${m.color};">LV.${m.seg}</span>`;
 
     const crackEl = document.getElementById('lcdCrack');
@@ -1511,7 +1502,7 @@ async function startGacha(cm) {
     document.getElementById('lcdSub').textContent = m.sub;
 
     if (m.seg >= 3) {
-      document.getElementById('kakuganLayer').classList.add('active');
+      document.getElementById('coreLayer').classList.add('active');
       spawnSlash(m.color);
     }
     spawnRing(m.color, 340 + i * 65);
@@ -1527,8 +1518,8 @@ async function startGacha(cm) {
   stage.className = '';
   const centerSym = (rarity === 'SSR' || rarity === 'SR')
     ? '<span class="ps-sym s7" style="font-size:54px;">7</span>'
-    : (rarity === 'R' ? '<span class="ps-sym sghoul" style="font-size:40px;">喰</span>' : '<span class="ps-sym sclam">🦪</span>');
-  lockReel(1, centerSym, '喰', '7');
+    : (rarity === 'R' ? '<span class="ps-sym sstar" style="font-size:44px;">★</span>' : '<span class="ps-sym sclam">🦪</span>');
+  lockReel(1, centerSym, '★', '7');
 
   // ===== N / R はそのまま結果へ =====
   if (rarity === 'N' || rarity === 'R') {
@@ -1538,18 +1529,18 @@ async function startGacha(cm) {
     return;
   }
 
-  // ===== SR：錆びた鉄シャッター → PUSHボタン → power_up2.mp3 で赫者覚醒演出 =====
+  // ===== SR：錆びた鉄シャッター → PUSHボタン → power_up2.mp3 でパワーアップ演出 =====
   if (rarity === 'SR') {
     triggerFlash(true);
     setShutters(true, true);
     await sleep(260); if (runId !== gachaRunId) return;
     setShutters(false, true);
 
-    continuousMode = 'kagune';
+    continuousMode = 'aura';
     setLamps('lv3');
     bg.style.background = 'radial-gradient(circle at 50% 50%, rgba(153,27,27,0.7), #050507 78%)';
     stage.innerHTML = `
-      <div class="glitch-txt" style="font-size:20px;color:#fde047;">赫者覚醒 // 運命ノ一撃</div>
+      <div class="glitch-txt" style="font-size:20px;color:#fde047;">CHANCE ZONE // 運命ノ一撃</div>
       <div class="ps-push-ring">
         <button class="ps-push-btn" onclick="triggerPush()">押せ!!</button>
       </div>
@@ -1574,7 +1565,7 @@ async function startGacha(cm) {
     vib([120, 40, 220]);
 
     stage.innerHTML = `
-      <div class="ps-step-txt glitch-txt" style="font-size:44px;color:#fde047;">赫者覚醒!!</div>
+      <div class="ps-step-txt glitch-txt" style="font-size:44px;color:#fde047;">POWER UP!!</div>
     `;
     await sleep(950); if (runId !== gachaRunId) return;
     stage.className = '';
@@ -1582,7 +1573,7 @@ async function startGacha(cm) {
     return;
   }
 
-  // ===== SSR：tithuh-warning-545568.mp3 警告 → 赫眼PUSH → sakibare_01.wav フリーズ → 極限演出 =====
+  // ===== SSR：tithuh-warning-545568.mp3 警告 → PUSH → sakibare_01.wav フリーズ → 極限演出 =====
   if (rarity === 'SSR') {
     setShutters(true, true);
     await sleep(230); if (runId !== gachaRunId) return;
@@ -1592,13 +1583,13 @@ async function startGacha(cm) {
     setLamps('warn');
     bg.className = 'ps-bg-layer ps-warn-bg';
     stage.className = 'shake-md';
-    continuousMode = 'kagune';
+    continuousMode = 'aura';
     vib([120, 60, 120, 60, 200]);
 
     stage.innerHTML = `
       <div class="ps-warn-box">
         <div class="ps-warn-title">⚠ DANGER ⚠</div>
-        <div class="ps-warn-sub">SSSレート規格外反応 // 駆逐対象</div>
+        <div class="ps-warn-sub">規格外反応検知 // LIMIT OVER</div>
       </div>
       <div class="ps-push-ring">
         <button class="ps-push-btn ssr-push" onclick="triggerPush()">押せ!!</button>
@@ -1622,21 +1613,21 @@ async function startGacha(cm) {
     stage.innerHTML = '<div class="ps-crt-line"></div>';
     await sleep(520); if (runId !== gachaRunId) return;
 
-    // 漆黒フリーズ中に「赫眼」がゆっくり開眼!!
+    // 漆黒フリーズ中にダークコア「7」が覚醒!!
     stage.innerHTML = `
-      ${kakuganSVG('ps-freeze-eye')}
+      ${darkCoreSVG('ps-freeze-core')}
       <div class="ps-freeze-txt">FREEZE...</div>
     `;
     await sleep(820); if (runId !== gachaRunId) return;
 
-    // 血赤フラッシュ＋隻眼覚醒カットイン
+    // 真紅フラッシュ＋極限カットイン
     triggerFlash(true);
     stage.className = 'shake-md';
     spawnSlash('#ff002b'); spawnSlash('#ffffff');
     spawnRing('#ff002b', 480);
     stage.innerHTML = `
-      ${kakuganSVG('ps-freeze-eye')}
-      <div class="ps-freeze-txt" style="font-size:34px;">隻眼ノ大物 降臨</div>
+      ${darkCoreSVG('ps-freeze-core')}
+      <div class="ps-freeze-txt" style="font-size:32px;">PREMIUM IMPACT</div>
     `;
     await sleep(740); if (runId !== gachaRunId) return;
 
@@ -1679,7 +1670,7 @@ function showFinalResult(rarity, cm, isRecord) {
 
   const badge = isRecord
     ? '🏆 NEW RECORD // 最大記録更新 🏆'
-    : (rarity === 'SSR' ? '👑 SSSレート 規格外捕食確定 👑' : (rarity === 'SR' ? '🔥 赫者覚醒 // SR確定 🔥' : 'APPRAISAL RESULT'));
+    : (rarity === 'SSR' ? '👑 PREMIUM SSR // 超大物確定 👑' : (rarity === 'SR' ? '🔥 SUPER RARE // 大物確定 🔥' : 'APPRAISAL RESULT'));
 
   stage.innerHTML = `
     <div class="ps-res-plate ${rLow}">
